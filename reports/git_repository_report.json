@@ -1,0 +1,39 @@
+﻿{
+    "repository_url":  "https://github.com/Alfira233/student-engagement-risk.git",
+    "branch":  "main",
+    "local_head":  "0e55c50ada788f12fd22682cacf4ccddc7a25847",
+    "remote_head":  "0e55c50ada788f12fd22682cacf4ccddc7a25847",
+    "synchronized":  true,
+    "clean_working_tree":  true,
+    "verified_at":  "2026-12-17T02:43:36.4374461+03:00",
+    "commits":  [
+                    {
+                        "commit":  "2d85f8c",
+                        "message":  "Add prediction system and infrastructure components"
+                    },
+                    {
+                        "commit":  "7af4d85",
+                        "message":  "Add unit and integration tests with coverage configuration"
+                    },
+                    {
+                        "commit":  "b5860f9",
+                        "message":  "Add README and technical documentation"
+                    },
+                    {
+                        "commit":  "973f955",
+                        "message":  "Add test results and code coverage reports"
+                    },
+                    {
+                        "commit":  "0e55c50",
+                        "message":  "Add notebooks for all six project blocks"
+                    }
+                ],
+    "notebooks":  [
+                      "notebooks/00_analysis_and_design.ipynb",
+                      "notebooks/01_data_preparation.ipynb",
+                      "notebooks/02_machine_learning.ipynb",
+                      "notebooks/03_data_architecture.ipynb",
+                      "notebooks/04_infrastructure_and_deployment.ipynb",
+                      "notebooks/05_quality_and_documentation.ipynb"
+                  ]
+}
