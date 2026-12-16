@@ -1,0 +1,11 @@
+﻿Программный модуль,Всего исполняемых строк,Покрыто строк,Не покрыто строк,"Покрытие, %"
+api/__init__.py,0,0,0,100.0
+api/main.py,43,41,2,95.35
+api/model_service.py,35,35,0,100.0
+api/schemas.py,27,27,0,100.0
+src/feature_store/etl_pipeline.py,73,71,2,97.26
+src/feature_store/online_store.py,24,24,0,100.0
+streaming/consumer.py,76,65,11,85.53
+streaming/load_sample.py,26,26,0,100.0
+streaming/producer.py,57,54,3,94.74
+streaming/verify_streaming.py,52,47,5,90.38

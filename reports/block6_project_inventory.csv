@@ -1,0 +1,29 @@
+﻿Файл,Относительный путь,Расширение,"Размер, КБ",Категория
+__init__.py,api/__init__.py,.py,0.0,Исходный код Python
+main.py,api/main.py,.py,3.95,Исходный код Python
+model_service.py,api/model_service.py,.py,3.39,Исходный код Python
+schemas.py,api/schemas.py,.py,2.32,Исходный код Python
+final_model.joblib,artifacts/final_model.joblib,.joblib,164.47,Артефакты ML-модели
+api_control_cases.json,artifacts/infrastructure/api_control_cases.json,.json,6.36,Конфигурационные файлы
+model_metadata.json,artifacts/model_metadata.json,.json,1.53,Конфигурационные файлы
+python_version.txt,artifacts/python_version.txt,.txt,0.01,Прочие файлы
+requirements.txt,artifacts/requirements.txt,.txt,0.16,Конфигурационные файлы
+streaming_features.csv,data/samples/streaming_features.csv,.csv,441.92,Данные
+.env.example,deployment/.env.example,.example,0.03,Конфигурационные файлы
+Dockerfile.api,deployment/Dockerfile.api,.api,1.34,Docker и инфраструктура
+Dockerfile.streaming,deployment/Dockerfile.streaming,.streaming,0.93,Docker и инфраструктура
+docker-compose.app.yml,deployment/docker-compose.app.yml,.yml,3.04,Docker и инфраструктура
+docker-compose.yml,deployment/docker-compose.yml,.yml,1.88,Docker и инфраструктура
+requirements-api.txt,requirements-api.txt,.txt,0.18,Конфигурационные файлы
+requirements-streaming.txt,requirements-streaming.txt,.txt,0.17,Конфигурационные файлы
+external_metadata.sql,sql/external_metadata.sql,.sql,0.78,SQL-скрипты
+feature_store_backfill.sql,sql/feature_store_backfill.sql,.sql,3.79,SQL-скрипты
+feature_store_latest.sql,sql/feature_store_latest.sql,.sql,0.27,SQL-скрипты
+feature_store_schema.sql,sql/feature_store_schema.sql,.sql,2.02,SQL-скрипты
+etl_pipeline.py,src/feature_store/etl_pipeline.py,.py,7.08,Исходный код Python
+online_store.py,src/feature_store/online_store.py,.py,2.12,Исходный код Python
+consumer.py,streaming/consumer.py,.py,7.18,Исходный код Python
+load_sample.py,streaming/load_sample.py,.py,2.49,Исходный код Python
+producer.py,streaming/producer.py,.py,6.18,Исходный код Python
+verify_streaming.py,streaming/verify_streaming.py,.py,3.83,Исходный код Python
+test_api.py,tests/test_api.py,.py,4.39,Тестирование

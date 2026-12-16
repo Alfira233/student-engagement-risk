@@ -1,0 +1,5 @@
+﻿
+GROUP            TOPIC               PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                     HOST            CLIENT-ID
+feature-store-v1 student.features.v1 0          827             827             0               consumer-1-39102953-c02c-41f4-aa4e-8041287bfdb5 /172.19.0.5     consumer-1
+feature-store-v1 student.features.v1 2          1305            1305            0               consumer-1-39102953-c02c-41f4-aa4e-8041287bfdb5 /172.19.0.5     consumer-1
+feature-store-v1 student.features.v1 1          1055            1055            0               consumer-1-39102953-c02c-41f4-aa4e-8041287bfdb5 /172.19.0.5     consumer-1

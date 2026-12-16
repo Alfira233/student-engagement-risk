@@ -1,0 +1,6 @@
+﻿Модуль,Тест,Статус,"Время, сек."
+tests.integration.test_redis_integration,test_redis_write_read,PASSED,0.045
+tests.integration.test_redis_integration,test_reject_outdated_features,PASSED,0.004
+tests.integration.test_redis_integration,test_api_prediction_from_redis,PASSED,0.316
+tests.integration.test_redis_integration,test_api_missing_redis_entity,PASSED,0.045
+tests.integration.test_redis_integration,test_api_invalid_redis_features,PASSED,0.108

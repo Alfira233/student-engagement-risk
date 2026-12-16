@@ -1,0 +1,25 @@
+﻿Файл покрытия,Исходный модуль,Выполнено строк
+coverage_docker_1.dat,src/feature_store/etl_pipeline.py,0
+coverage_docker_1.dat,src/feature_store/online_store.py,9
+coverage_docker_1.dat,streaming/consumer.py,0
+coverage_docker_1.dat,streaming/load_sample.py,0
+coverage_docker_1.dat,streaming/producer.py,99
+coverage_docker_1.dat,streaming/verify_streaming.py,0
+coverage_docker_2.dat,src/feature_store/etl_pipeline.py,0
+coverage_docker_2.dat,src/feature_store/online_store.py,20
+coverage_docker_2.dat,streaming/consumer.py,0
+coverage_docker_2.dat,streaming/load_sample.py,0
+coverage_docker_2.dat,streaming/producer.py,0
+coverage_docker_2.dat,streaming/verify_streaming.py,89
+coverage_docker_3.dat,src/feature_store/etl_pipeline.py,0
+coverage_docker_3.dat,src/feature_store/online_store.py,25
+coverage_docker_3.dat,streaming/consumer.py,91
+coverage_docker_3.dat,streaming/load_sample.py,0
+coverage_docker_3.dat,streaming/producer.py,0
+coverage_docker_3.dat,streaming/verify_streaming.py,0
+coverage_docker_4.dat,src/feature_store/etl_pipeline.py,0
+coverage_docker_4.dat,src/feature_store/online_store.py,0
+coverage_docker_4.dat,streaming/consumer.py,0
+coverage_docker_4.dat,streaming/load_sample.py,52
+coverage_docker_4.dat,streaming/producer.py,0
+coverage_docker_4.dat,streaming/verify_streaming.py,0

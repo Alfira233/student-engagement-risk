@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /content/block6/project
+plugins: cov-7.1.0, langsmith-0.16.6, platformdirs-4.14.9, anyio-4.16.0, typeguard-4.6.1
+collecting ... collected 19 items
+
+tests/test_api.py::test_health PASSED                                    [  5%]
+tests/test_api.py::test_predict[case0] PASSED                            [ 10%]
+tests/test_api.py::test_predict[case1] PASSED                            [ 15%]
+tests/test_api.py::test_predict[case2] PASSED                            [ 21%]
+tests/test_api.py::test_predict[case3] PASSED                            [ 26%]
+tests/test_api.py::test_predict[case4] PASSED                            [ 31%]
+tests/test_api.py::test_predict[case5] PASSED                            [ 36%]
+tests/test_api.py::test_predict[case6] PASSED                            [ 42%]
+tests/test_api.py::test_predict[case7] PASSED                            [ 47%]
+tests/test_api.py::test_predict[case8] PASSED                            [ 52%]
+tests/test_api.py::test_predict[case9] PASSED                            [ 57%]
+tests/test_api.py::test_missing_feature PASSED                           [ 63%]
+tests/test_api.py::test_extra_feature PASSED                             [ 68%]
+tests/test_api.py::test_invalid_type PASSED                              [ 73%]
+tests/test_api.py::test_invalid_current_activity[0] PASSED               [ 78%]
+tests/test_api.py::test_invalid_current_activity[-1] PASSED              [ 84%]
+tests/test_api.py::test_predict_student PASSED                           [ 89%]
+tests/test_api.py::test_student_not_found PASSED                         [ 94%]
+tests/test_api.py::test_invalid_student_id PASSED                        [100%]
+
+------ generated xml file: /content/block6/reports/api_tests_results.xml -------
+============================== 19 passed in 3.36s ==============================
+

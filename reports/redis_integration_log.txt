@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /content/block6/project
+plugins: cov-7.1.0, langsmith-0.16.6, platformdirs-4.14.9, anyio-4.16.0, typeguard-4.6.1
+collecting ... collected 5 items
+
+tests/integration/test_redis_integration.py::test_redis_write_read PASSED [ 20%]
+tests/integration/test_redis_integration.py::test_reject_outdated_features PASSED [ 40%]
+tests/integration/test_redis_integration.py::test_api_prediction_from_redis PASSED [ 60%]
+tests/integration/test_redis_integration.py::test_api_missing_redis_entity PASSED [ 80%]
+tests/integration/test_redis_integration.py::test_api_invalid_redis_features PASSED [100%]
+
+-- generated xml file: /content/block6/reports/redis_integration_results.xml ---
+============================== 5 passed in 2.49s ===============================
+

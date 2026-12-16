@@ -1,0 +1,10 @@
+{
+  "expected_entities": 100,
+  "redis_keys": 100,
+  "matching_entities": 100,
+  "mismatched_entities": 0,
+  "missing_keys": 0,
+  "extra_keys": 0,
+  "mismatch_examples": [],
+  "status": "OK"
+}

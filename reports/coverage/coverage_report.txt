@@ -1,0 +1,16 @@
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+api/__init__.py                         0      0   100%
+api/main.py                            43      2    95%   102-104
+api/model_service.py                   35      0   100%
+api/schemas.py                         27      0   100%
+src/feature_store/etl_pipeline.py      73      2    97%   192-196
+src/feature_store/online_store.py      24      0   100%
+streaming/consumer.py                  76     11    86%   113, 116, 119, 122, 128, 142, 150, 163, 179-184
+streaming/load_sample.py               26      0   100%
+streaming/producer.py                  57      3    95%   151-153
+streaming/verify_streaming.py          52      5    90%   94-96, 114, 117
+-----------------------------------------------------------------
+TOTAL                                 413     23    94%
+
+Combined 5 files

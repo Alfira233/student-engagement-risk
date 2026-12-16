@@ -1,0 +1,18 @@
+﻿Файл,Объект,Тип,Строка,Документация
+api/main.py,lifespan,Функция / метод,22,
+api/main.py,health,Функция / метод,64,
+api/main.py,predict,Функция / метод,74,
+api/main.py,predict_student,Функция / метод,89,
+api/model_service.py,ModelService,Класс,17,
+api/model_service.py,__init__,Функция / метод,18,
+api/model_service.py,predict,Функция / метод,45,"Получает входные признаки одного наблюдения
+и возвращает вероятность риска и бинарный прогноз."
+api/schemas.py,StrictSchema,Класс,24,
+api/schemas.py,StudentRequest,Класс,51,
+api/schemas.py,PredictionResponse,Класс,58,
+src/feature_store/etl_pipeline.py,run_etl,Функция / метод,10,
+src/feature_store/online_store.py,make_key,Функция / метод,6,
+src/feature_store/online_store.py,OnlineFeatureStore,Класс,28,
+src/feature_store/online_store.py,__init__,Функция / метод,29,
+src/feature_store/online_store.py,write_features,Функция / метод,34,
+src/feature_store/online_store.py,get_features,Функция / метод,54,

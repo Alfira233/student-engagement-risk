@@ -1,0 +1,20 @@
+﻿Модуль,Тест,Статус,"Время, сек."
+tests.test_api,test_health,PASSED,1.211
+tests.test_api,test_predict[case0],PASSED,0.037
+tests.test_api,test_predict[case1],PASSED,0.016
+tests.test_api,test_predict[case2],PASSED,0.018
+tests.test_api,test_predict[case3],PASSED,0.018
+tests.test_api,test_predict[case4],PASSED,0.02
+tests.test_api,test_predict[case5],PASSED,0.019
+tests.test_api,test_predict[case6],PASSED,0.017
+tests.test_api,test_predict[case7],PASSED,0.016
+tests.test_api,test_predict[case8],PASSED,0.017
+tests.test_api,test_predict[case9],PASSED,0.014
+tests.test_api,test_missing_feature,PASSED,0.005
+tests.test_api,test_extra_feature,PASSED,0.005
+tests.test_api,test_invalid_type,PASSED,0.005
+tests.test_api,test_invalid_current_activity[0],PASSED,0.005
+tests.test_api,test_invalid_current_activity[-1],PASSED,0.005
+tests.test_api,test_predict_student,PASSED,0.015
+tests.test_api,test_student_not_found,PASSED,0.005
+tests.test_api,test_invalid_student_id,PASSED,0.007
