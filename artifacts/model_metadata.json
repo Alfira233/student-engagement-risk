@@ -1,0 +1,65 @@
+{
+  "model": "E5",
+  "algorithm_en": "HistGradientBoostingClassifier",
+  "algorithm_ru": "Гистограммный градиентный бустинг",
+  "threshold": 0.3362333241266675,
+  "features": [
+    "clicks_current",
+    "clicks_lag1",
+    "clicks_lag2",
+    "clicks_lag3",
+    "clicks_mean4",
+    "clicks_std4",
+    "clicks_trend",
+    "active_days",
+    "unique_resources",
+    "clicks_per_active_day",
+    "inactive_days",
+    "course_progress",
+    "week",
+    "code_module"
+  ],
+  "n_features": 14,
+  "classes": [
+    0,
+    1
+  ],
+  "positive_class": 1,
+  "decline_threshold": 0.3,
+  "history_weeks": 4,
+  "prediction_horizon_weeks": 1,
+  "minimum_current_clicks_exclusive": 0,
+  "random_state": 42,
+  "train_presentations": [
+    "2013B",
+    "2013J"
+  ],
+  "validation_presentations": [
+    "2014B"
+  ],
+  "test_presentations": [
+    "2014J"
+  ],
+  "python_version": "3.13.18",
+  "sklearn_version": "1.6.1",
+  "validation_metrics": {
+    "average_precision": 0.7270272415867771,
+    "roc_auc": 0.7025428683604573,
+    "precision": 0.600010975141305,
+    "recall": 0.873758865248227,
+    "f1": 0.7114610360561868,
+    "accuracy": 0.6205679448098829,
+    "brier_score": 0.21902874940867273,
+    "threshold": 0.3362333241266675
+  },
+  "test_metrics": {
+    "average_precision": 0.7227445504464565,
+    "roc_auc": 0.7053141038871045,
+    "precision": 0.587959320239137,
+    "recall": 0.8758366103997108,
+    "f1": 0.7035902851108764,
+    "accuracy": 0.6125425600441704,
+    "brier_score": 0.2185807426161554,
+    "threshold": 0.3362333241266675
+  }
+}

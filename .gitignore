@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Тестирование
+.pytest_cache/
+.coverage
+.coverage.*
+/htmlcov/
+reports/coverage/raw/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Среды разработки
+.idea/
+.vscode/
+
+# Операционные системы
+.DS_Store
+Thumbs.db
+
+# Исходные и промежуточные данные
+data/raw/
+data/interim/
+
+# Временные файлы
+*.tmp
+temp/
+*.sqlite
+*.db
+
+# Архивы передачи проекта
+*.zip
+*.rar
+*.7z

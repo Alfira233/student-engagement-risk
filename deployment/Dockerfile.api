@@ -1,0 +1,39 @@
+FROM python:3.13-slim
+
+# Настройки выполнения Python.
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Ограничиваем число потоков вычислений.
+ENV OMP_NUM_THREADS=1
+ENV OPENBLAS_NUM_THREADS=1
+
+# Рабочий каталог приложения.
+WORKDIR /app
+
+# Устанавливаем зависимости.
+COPY requirements-api.txt .
+
+RUN pip install --no-cache-dir -r requirements-api.txt
+
+# Копируем программные компоненты REST API.
+COPY api/ /app/api/
+
+# Копируем Python API Online Feature Store.
+COPY src/feature_store/online_store.py /app/src/feature_store/online_store.py
+
+# Копируем сохранённую модель и метаданные.
+COPY artifacts/final_model.joblib /app/artifacts/final_model.joblib
+COPY artifacts/model_metadata.json /app/artifacts/model_metadata.json
+
+# Копируем функциональные тесты.
+COPY tests/test_api.py /app/tests/test_api.py
+
+# Копируем контрольные данные.
+COPY artifacts/infrastructure/api_control_cases.json /app/artifacts/infrastructure/api_control_cases.json
+
+# Определяем порт сервиса.
+EXPOSE 8000
+
+# Запускаем FastAPI с использованием Uvicorn.
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

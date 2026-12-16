@@ -1,0 +1,146 @@
+services:
+
+  # Сервис прогнозирования.
+  api:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.api
+
+    container_name: student-api
+
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
+  # Подготовка топика Kafka.
+  kafka-init:
+    image: apache/kafka:3.9.0
+
+    depends_on:
+      kafka:
+        condition: service_started
+
+    entrypoint:
+      - /bin/sh
+      - -c
+
+    command:
+      - |
+        attempts=0
+        until /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --list; do
+          attempts=$$((attempts + 1))
+          if [ "$$attempts" -ge 30 ]; then exit 1; fi
+          sleep 3
+        done
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic student.features.v1 --partitions 3 --replication-factor 1
+
+
+  # Загрузка демонстрационных данных в PostgreSQL.
+  load-sample:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streaming
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    command:
+      - python
+      - streaming/load_sample.py
+
+    profiles:
+      - tools
+
+
+  # Первый экземпляр Kafka Consumer.
+  consumer:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streaming
+
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+
+    depends_on:
+      redis:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+
+    command:
+      - python
+      - streaming/consumer.py
+
+
+  # Отправка исторических признаков в Kafka.
+  producer:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streaming
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+
+    command:
+      - python
+      - streaming/producer.py
+
+    profiles:
+      - tools
+
+
+  # Проверка согласованности PostgreSQL и Redis.
+  verify-streaming:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streaming
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+
+    command:
+      - python
+      - streaming/verify_streaming.py
+
+    profiles:
+      - tools

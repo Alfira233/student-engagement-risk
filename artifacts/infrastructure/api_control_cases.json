@@ -1,0 +1,252 @@
+[
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 147793
+    },
+    "features": {
+      "clicks_current": 41.0,
+      "clicks_lag1": 0.0,
+      "clicks_lag2": 3.0,
+      "clicks_lag3": 89.0,
+      "clicks_mean4": 33.25,
+      "clicks_std4": 36.01648927921765,
+      "clicks_trend": 41.0,
+      "active_days": 1.0,
+      "unique_resources": 9.0,
+      "clicks_per_active_day": 41.0,
+      "inactive_days": 6.0,
+      "course_progress": 0.208955223880597,
+      "week": 7,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.8205427362220342,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 181316
+    },
+    "features": {
+      "clicks_current": 6.0,
+      "clicks_lag1": 7.0,
+      "clicks_lag2": 0.0,
+      "clicks_lag3": 13.0,
+      "clicks_mean4": 6.5,
+      "clicks_std4": 4.609772228646444,
+      "clicks_trend": -0.125,
+      "active_days": 1.0,
+      "unique_resources": 2.0,
+      "clicks_per_active_day": 6.0,
+      "inactive_days": 6.0,
+      "course_progress": 0.208955223880597,
+      "week": 7,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.6505319650868285,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 188278
+    },
+    "features": {
+      "clicks_current": 97.0,
+      "clicks_lag1": 131.0,
+      "clicks_lag2": 123.0,
+      "clicks_lag3": 10.0,
+      "clicks_mean4": 90.25,
+      "clicks_std4": 48.0071609241788,
+      "clicks_trend": -0.2575757575757575,
+      "active_days": 7.0,
+      "unique_resources": 11.0,
+      "clicks_per_active_day": 13.857142857142858,
+      "inactive_days": 0.0,
+      "course_progress": 0.208955223880597,
+      "week": 7,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.6155837165224135,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 159954
+    },
+    "features": {
+      "clicks_current": 151.0,
+      "clicks_lag1": 28.0,
+      "clicks_lag2": 23.0,
+      "clicks_lag3": 85.0,
+      "clicks_mean4": 71.75,
+      "clicks_std4": 51.83326634507997,
+      "clicks_trend": 4.241379310344827,
+      "active_days": 3.0,
+      "unique_resources": 14.0,
+      "clicks_per_active_day": 50.333333333333336,
+      "inactive_days": 4.0,
+      "course_progress": 0.4440298507462686,
+      "week": 16,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.7402837165065326,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 129955
+    },
+    "features": {
+      "clicks_current": 21.0,
+      "clicks_lag1": 43.0,
+      "clicks_lag2": 8.0,
+      "clicks_lag3": 32.0,
+      "clicks_mean4": 26.0,
+      "clicks_std4": 12.98075498574717,
+      "clicks_trend": -0.5,
+      "active_days": 2.0,
+      "unique_resources": 5.0,
+      "clicks_per_active_day": 10.5,
+      "inactive_days": 5.0,
+      "course_progress": 0.4962686567164179,
+      "week": 18,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.41488145475114835,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 148993
+    },
+    "features": {
+      "clicks_current": 55.0,
+      "clicks_lag1": 100.0,
+      "clicks_lag2": 60.0,
+      "clicks_lag3": 13.0,
+      "clicks_mean4": 57.0,
+      "clicks_std4": 30.81395787626121,
+      "clicks_trend": -0.4455445544554455,
+      "active_days": 4.0,
+      "unique_resources": 10.0,
+      "clicks_per_active_day": 13.75,
+      "inactive_days": 3.0,
+      "course_progress": 0.5746268656716418,
+      "week": 21,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.35800094933097776,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 195262
+    },
+    "features": {
+      "clicks_current": 2.0,
+      "clicks_lag1": 0.0,
+      "clicks_lag2": 220.0,
+      "clicks_lag3": 132.0,
+      "clicks_mean4": 88.5,
+      "clicks_std4": 92.86953214052495,
+      "clicks_trend": 2.0,
+      "active_days": 2.0,
+      "unique_resources": 1.0,
+      "clicks_per_active_day": 1.0,
+      "inactive_days": 5.0,
+      "course_progress": 0.6791044776119403,
+      "week": 25,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.3994754755828236,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 155984
+    },
+    "features": {
+      "clicks_current": 45.0,
+      "clicks_lag1": 8.0,
+      "clicks_lag2": 0.0,
+      "clicks_lag3": 0.0,
+      "clicks_mean4": 13.25,
+      "clicks_std4": 18.619546181365436,
+      "clicks_trend": 4.111111111111111,
+      "active_days": 3.0,
+      "unique_resources": 6.0,
+      "clicks_per_active_day": 15.0,
+      "inactive_days": 4.0,
+      "course_progress": 0.7052238805970149,
+      "week": 26,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.8087226863350139,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 31604
+    },
+    "features": {
+      "clicks_current": 2.0,
+      "clicks_lag1": 1.0,
+      "clicks_lag2": 17.0,
+      "clicks_lag3": 98.0,
+      "clicks_mean4": 29.5,
+      "clicks_std4": 40.05308976845607,
+      "clicks_trend": 0.5,
+      "active_days": 2.0,
+      "unique_resources": 1.0,
+      "clicks_per_active_day": 1.0,
+      "inactive_days": 5.0,
+      "course_progress": 0.9925373134328358,
+      "week": 37,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.6482992166688631,
+    "expected_prediction": 1
+  },
+  {
+    "entity": {
+      "code_module": "AAA",
+      "code_presentation": "2013J",
+      "id_student": 38053
+    },
+    "features": {
+      "clicks_current": 5.0,
+      "clicks_lag1": 11.0,
+      "clicks_lag2": 17.0,
+      "clicks_lag3": 73.0,
+      "clicks_mean4": 26.5,
+      "clicks_std4": 27.17995584985377,
+      "clicks_trend": -0.5,
+      "active_days": 4.0,
+      "unique_resources": 1.0,
+      "clicks_per_active_day": 1.25,
+      "inactive_days": 3.0,
+      "course_progress": 0.9925373134328358,
+      "week": 37,
+      "code_module": "AAA"
+    },
+    "expected_probability": 0.512068317217941,
+    "expected_prediction": 1
+  }
+]

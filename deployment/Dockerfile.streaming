@@ -1,0 +1,28 @@
+FROM python:3.13-slim
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+
+# Устанавливаем зависимости потоковой обработки.
+COPY requirements-streaming.txt .
+
+RUN pip install --no-cache-dir -r requirements-streaming.txt
+
+# Копируем программные компоненты.
+COPY streaming/ /app/streaming/
+COPY src/feature_store/ /app/src/feature_store/
+
+# Копируем SQL-схему Feature Store.
+COPY sql/ /app/sql/
+
+# Копируем метаданные итоговой модели.
+COPY artifacts/model_metadata.json /app/artifacts/model_metadata.json
+
+# Копируем демонстрационные данные.
+COPY data/samples/streaming_features.csv /app/data/samples/streaming_features.csv
+
+# Команда конкретного компонента определяется
+# в конфигурации Docker Compose.
+CMD ["python", "streaming/consumer.py"]
