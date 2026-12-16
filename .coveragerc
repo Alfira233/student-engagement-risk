@@ -1,0 +1,15 @@
+[run]
+source = .
+relative_files = True
+parallel = True
+omit =
+    tests/*
+    */tests/*
+
+[report]
+include_namespace_packages = True
+include =
+    api/*
+    src/*
+    streaming/*
+show_missing = True

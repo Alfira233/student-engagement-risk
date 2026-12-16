@@ -1,0 +1,177 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: student_engagement
+      POSTGRES_USER: student_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U student_user -d student_engagement
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7.4
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    - --appendfsync
+    - always
+    volumes:
+    - redis_data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  kafka:
+    image: apache/kafka:3.9.0
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:29092,CONTROLLER://:29093,EXTERNAL://:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,EXTERNAL://127.0.0.1:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+    - kafka_data:/var/lib/kafka/data
+  kafka-init:
+    image: apache/kafka:3.9.0
+    depends_on:
+      kafka:
+        condition: service_started
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "attempts=0\nuntil /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092\
+      \ --list; do\n  attempts=$$((attempts + 1))\n  if [ \"$$attempts\" -ge 30 ];\
+      \ then exit 1; fi\n  sleep 3\ndone\n/opt/kafka/bin/kafka-topics.sh --bootstrap-server\
+      \ kafka:29092 --create --if-not-exists --topic student.features.v1 --partitions\
+      \ 3 --replication-factor 1\n"
+  load-sample:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streaming.coverage
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      COVERAGE_FILE: /evidence/.coverage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+    - python
+    - -m
+    - coverage
+    - run
+    - --parallel-mode
+    - streaming/load_sample.py
+    profiles:
+    - tools
+    image: ${BLOCK6_IMAGE_TAG}
+    volumes:
+    - type: bind
+      source: ../reports/streaming
+      target: /evidence
+  consumer:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streaming.coverage
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      COVERAGE_FILE: /evidence/.coverage
+    depends_on:
+      redis:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    command:
+    - python
+    - -m
+    - coverage
+    - run
+    - --parallel-mode
+    - streaming/consumer.py
+    image: ${BLOCK6_IMAGE_TAG}
+    volumes:
+    - type: bind
+      source: ../reports/streaming
+      target: /evidence
+  producer:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streaming.coverage
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      COVERAGE_FILE: /evidence/.coverage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    command:
+    - python
+    - -m
+    - coverage
+    - run
+    - --parallel-mode
+    - streaming/producer.py
+    profiles:
+    - tools
+    image: ${BLOCK6_IMAGE_TAG}
+    volumes:
+    - type: bind
+      source: ../reports/streaming
+      target: /evidence
+  verify-streaming:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streaming.coverage
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      COVERAGE_FILE: /evidence/.coverage
+    command:
+    - sh
+    - -c
+    - python -m coverage run --parallel-mode streaming/verify_streaming.py && cp streaming/streaming_check.json
+      /evidence/
+    profiles:
+    - tools
+    image: ${BLOCK6_IMAGE_TAG}
+    volumes:
+    - type: bind
+      source: ../reports/streaming
+      target: /evidence
+volumes:
+  postgres_data: null
+  redis_data: null
+  kafka_data: null
